@@ -12,15 +12,31 @@
       background: #0b1120;
       color: #f8fafc;
       margin: 0;
-      padding: 16px;
+      padding: 12px;
     }
     .box {
-      max-width: 860px;
+      max-width: 980px;
       margin: 0 auto;
       background: #1e293b;
-      padding: 20px;
       border-radius: 14px;
+      overflow: hidden;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+    .auth-pad { padding: 24px 20px; }
+    .auth-head {
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+    .auth-badge {
+      display: inline-block;
+      background: #b91c1c;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
     }
     h2, h3 { margin-top: 0; }
     .row {
@@ -31,123 +47,293 @@
     }
     input {
       flex: 1;
-      min-width: 200px;
-      padding: 11px 14px;
+      min-width: 180px;
+      padding: 12px 14px;
       border-radius: 8px;
       border: 1px solid #475569;
       background: #0f172a;
       color: #fff;
       font-size: 15px;
     }
-    button {
+    button, a.btn-link {
       padding: 11px 16px;
       border-radius: 8px;
       border: 0;
       background: #2563eb;
       color: #fff;
-      font-size: 15px;
+      font-size: 14px;
+      font-weight: 700;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
     button:hover { background: #1d4ed8; }
-    .topbar {
+
+    /* قسم الحصول على كود التفعيل عبر واتساب */
+    .wa-card {
+      margin-top: 20px;
+      background: #0f172a;
+      border: 1px solid rgba(37, 211, 102, 0.35);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+    .wa-title {
+      font-size: 14px;
+      color: #e2e8f0;
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+    .wa-btn {
+      width: 100%;
+      background: #16a34a;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 15px;
+    }
+    .wa-btn:hover { background: #15803d; }
+    .wa-phone-box {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(22, 163, 74, 0.14);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      color: #86efac;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      direction: ltr;
+    }
+    .wa-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* شريط علوي بنمط الباقات */
+    .app-header {
+      background: #b91c1c;
+      color: #fff;
+      padding: 12px 14px;
       display: flex;
+      align-items: center;
       justify-content: space-between;
+      gap: 10px;
+    }
+    .header-left {
+      display: flex;
       align-items: center;
       gap: 10px;
-      flex-wrap: wrap;
+      min-width: 0;
     }
+    .icon-btn {
+      background: rgba(0, 0, 0, 0.22);
+      color: #fff;
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 16px;
+      line-height: 1;
+    }
+    .header-title {
+      font-weight: 700;
+      font-size: 16px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .search-bar {
+      background: #991b1b;
+      padding: 10px 14px;
+      display: flex;
+      gap: 8px;
+    }
+    .search-bar input {
+      background: #fff;
+      color: #0f172a;
+      border: 0;
+      padding: 9px 12px;
+      font-size: 14px;
+    }
+
+    .content-pad { padding: 14px; }
     video {
       width: 100%;
-      max-height: 440px;
+      max-height: 430px;
       background: #000;
       border-radius: 12px;
-      margin-top: 14px;
     }
     .msg {
-      margin-top: 10px;
+      margin: 10px 0 12px;
       color: #fbbf24;
       font-size: 14px;
       line-height: 1.5;
     }
-    .section-title {
-      margin: 18px 0 8px;
-      font-size: 15px;
-      color: #93c5fd;
-      border-bottom: 1px solid #334155;
-      padding-bottom: 4px;
-    }
-    .grid {
+
+    /* شبكة 3 أعمدة مثل الصورة */
+    .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
     }
-    .ch {
-      background: #334155;
-      padding: 13px;
+    @media (max-width: 520px) {
+      .cards-grid { gap: 8px; }
+    }
+    .card {
+      background: #f8fafc;
+      color: #0f172a;
       border-radius: 10px;
-      text-align: right;
+      padding: 10px 8px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 132px;
+      border: 2px solid transparent;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
     }
-    .ch.active-ch {
-      outline: 2px solid #38bdf8;
-      background: #1d4ed8;
+    .card.active-ch {
+      border-color: #ef4444;
+      background: #fef2f2;
     }
-    .ch small { color: #cbd5e1; }
+    .badge {
+      width: 100%;
+      background: #4c1d95;
+      color: #fff;
+      border-radius: 7px;
+      padding: 10px 6px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.3px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .badge.group-badge {
+      background: #0f172a;
+      font-size: 14px;
+      padding: 14px 8px;
+    }
+    .card-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      text-align: center;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+    .card-sub {
+      font-size: 10px;
+      color: #64748b;
+    }
     .hidden { display: none; }
   </style>
 </head>
 <body>
-  <div class="box" id="authBox">
-    <h2>أهلاً وسهلاً بك في منظومة الخضرانية لخدمات الإنترنت</h2>
-    <p>يمكنكم مشاهدة المباريات والقنوات المتاحة بدون تقطيع. أدخل كود التفعيل للمتابعة:</p>
+  <div class="box auth-pad" id="authBox">
+    <div class="auth-head">
+      <div class="auth-badge">منظومة الخضرانية</div>
+      <h2>أهلاً وسهلاً بك في منظومة الخضرانية لخدمات الإنترنت</h2>
+      <p style="margin:0; color:#cbd5e1;">يمكنكم مشاهدة المباريات والقنوات المتاحة بدون تقطيع. أدخل كود التفعيل للمتابعة:</p>
+    </div>
+
     <div class="row">
       <input id="codeInput" type="password" placeholder="أدخل كود التفعيل" autocomplete="off" />
       <button onclick="unlock()">دخول</button>
     </div>
     <div class="msg" id="authMsg"></div>
+
+    <div class="wa-card">
+      <div class="wa-title">للحصول على كود تفعيل راسلني على الوتساب</div>
+      <a
+        class="btn-link wa-btn"
+        href="https://wa.me/9647721701620?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%83%D9%88%D8%AF%20%D8%AA%D9%81%D8%B9%D9%8A%D9%84%20%D9%85%D9%86%D8%B8%D9%88%D9%85%D8%A9%20%D8%A7%D9%84%D8%AE%D8%B6%D8%B1%D8%A7%D9%86%D9%8A%D8%A9"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.86 11.86 0 0 0 5.77 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43ZM12.08 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.64-.24-.37a9.85 9.85 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.88-9.89 9.88Zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.71.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+        </svg>
+        مراسلتي على الوتساب
+      </a>
+      <div class="wa-phone-box">
+        <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.86 11.86 0 0 0 5.77 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43ZM12.08 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.64-.24-.37a9.85 9.85 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.88-9.89 9.88Z"/>
+        </svg>
+        <span>07721701620</span>
+      </div>
+    </div>
   </div>
 
   <div class="box hidden" id="appBox">
-    <div class="topbar">
-      <div>
-        <h3 style="margin:0;">منظومة الخضرانية لخدمات الإنترنت</h3>
-        <small style="color:#94a3b8;">اختر القناة لتشغيلها مباشرة</small>
+    <div class="app-header">
+      <div class="header-left">
+        <button class="icon-btn" id="backBtn" onclick="goBack()" title="رجوع">←</button>
+        <div class="header-title" id="headerTitle">منظومة الخضرانية</div>
       </div>
-      <div class="row" style="margin:0;">
-        <button onclick="loadChannels()">تحديث القنوات</button>
-        <button style="background:#475569;" onclick="lockApp()">خروج</button>
+      <div class="header-actions">
+        <button class="icon-btn" onclick="toggleSearch()" title="بحث">🔍</button>
+        <button class="icon-btn" onclick="loadChannels()" title="تحديث">↻</button>
+        <button class="icon-btn" onclick="lockApp()" title="خروج">⏻</button>
       </div>
     </div>
 
-    <video id="player" controls playsinline></video>
-    <div class="msg" id="playerMsg">اختر قناة للبدء.</div>
-    <div id="channelsContainer"></div>
+    <div class="search-bar hidden" id="searchBar">
+      <input id="searchInput" type="text" placeholder="ابحث عن باقة أو قناة..." oninput="renderView()" />
+      <button onclick="clearSearch()">مسح</button>
+    </div>
+
+    <div class="content-pad">
+      <video id="player" controls playsinline></video>
+      <div class="msg" id="playerMsg">اختر باقة أو قناة للبدء.</div>
+      <div class="cards-grid" id="gridContainer"></div>
+    </div>
   </div>
 
   <script>
     const ACTIVATION_CODE = "2043";
-    const CHANNELS_API_URL = ""; // ضع رابط CSV المنشور من Google Sheets هنا عند الجاهزية
+    const SITE_URL = "https://ramyaljwyr2-crypto.github.io/site/";
+    const CHANNELS_API_URL = "";
     const STORAGE_KEY = "khadraniya_channels_cache_v1";
 
     const DEFAULT_CHANNELS = [
+      {
+        name: "beIN 1",
+        category: "beIN SPORTS (1080P)",
+        type: "hls",
+        url: "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+        active: true
+      },
+      {
+        name: "beIN 2",
+        category: "beIN SPORTS (1080P)",
+        type: "mp4",
+        url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+        active: true
+      },
       {
         name: "بث اختبار HLS",
         category: "الرياضة المفتوحة",
         type: "hls",
         url: "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
         active: true
-      },
-      {
-        name: "فيديو اختبار MP4",
-        category: "الرئيسية",
-        type: "mp4",
-        url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
-        active: true
       }
     ];
 
+    let allChannels = [];
+    let selectedCategory = null;
     let hlsInstance = null;
     let currentChannelName = "";
 
@@ -157,7 +343,9 @@
         document.getElementById("authBox").classList.add("hidden");
         document.getElementById("appBox").classList.remove("hidden");
         const cached = getCachedChannels();
-        renderChannels(cached.length ? cached : DEFAULT_CHANNELS);
+        allChannels = cached.length ? cached : DEFAULT_CHANNELS;
+        selectedCategory = null;
+        renderView();
         if (CHANNELS_API_URL) {
           loadChannels();
         }
@@ -168,10 +356,33 @@
 
     function lockApp() {
       stopPlayer();
+      selectedCategory = null;
       document.getElementById("codeInput").value = "";
       document.getElementById("authMsg").textContent = "";
       document.getElementById("appBox").classList.add("hidden");
       document.getElementById("authBox").classList.remove("hidden");
+    }
+
+    function goBack() {
+      if (selectedCategory !== null) {
+        selectedCategory = null;
+        renderView();
+      } else {
+        document.getElementById("playerMsg").textContent = "أنت في القائمة الرئيسية للباقات.";
+      }
+    }
+
+    function toggleSearch() {
+      const bar = document.getElementById("searchBar");
+      bar.classList.toggle("hidden");
+      if (!bar.classList.contains("hidden")) {
+        document.getElementById("searchInput").focus();
+      }
+    }
+
+    function clearSearch() {
+      document.getElementById("searchInput").value = "";
+      renderView();
     }
 
     function stopPlayer() {
@@ -237,7 +448,8 @@
       const msg = document.getElementById("playerMsg");
       if (!CHANNELS_API_URL) {
         const cached = getCachedChannels();
-        renderChannels(cached.length ? cached : DEFAULT_CHANNELS);
+        allChannels = cached.length ? cached : DEFAULT_CHANNELS;
+        renderView();
         msg.textContent = "تم تحميل القنوات الافتراضية (لم يتم ربط رابط CSV بعد).";
         return;
       }
@@ -249,45 +461,77 @@
         const csv = await res.text();
         const list = parseCsv(csv);
         if (!list.length) throw new Error("EMPTY");
+        allChannels = list;
         setCachedChannels(list);
-        renderChannels(list);
+        renderView();
         msg.textContent = "تم تحديث القنوات بنجاح (" + list.length + " قناة).";
       } catch (e) {
         const cached = getCachedChannels();
-        renderChannels(cached.length ? cached : DEFAULT_CHANNELS);
+        allChannels = cached.length ? cached : DEFAULT_CHANNELS;
+        renderView();
         msg.textContent = "تعذر التحديث من الرابط الخارجي؛ تم عرض النسخة المحفوظة.";
       }
     }
 
-    function renderChannels(channels) {
-      const container = document.getElementById("channelsContainer");
+    function renderView() {
+      const query = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const container = document.getElementById("gridContainer");
+      const titleEl = document.getElementById("headerTitle");
       container.innerHTML = "";
 
-      const groups = {};
-      channels.forEach(ch => {
-        const cat = ch.category || "عام";
-        if (!groups[cat]) groups[cat] = [];
-        groups[cat].push(ch);
-      });
+      if (query) {
+        titleEl.textContent = "نتائج البحث";
+        const matches = allChannels.filter(ch =>
+          String(ch.name).toLowerCase().includes(query) ||
+          String(ch.category || "").toLowerCase().includes(query)
+        );
+        renderChannelCards(matches, container);
+        return;
+      }
 
-      Object.keys(groups).forEach(cat => {
-        const title = document.createElement("div");
-        title.className = "section-title";
-        title.textContent = cat;
-        container.appendChild(title);
-
-        const grid = document.createElement("div");
-        grid.className = "grid";
-
-        groups[cat].forEach(ch => {
-          const btn = document.createElement("button");
-          btn.className = "ch" + (ch.name === currentChannelName ? " active-ch" : "");
-          btn.innerHTML = "<strong>" + escapeHtml(ch.name) + "</strong><small>" + escapeHtml((ch.type || "auto").toUpperCase()) + "</small>";
-          btn.onclick = () => playChannel(ch);
-          grid.appendChild(btn);
+      if (selectedCategory === null) {
+        titleEl.textContent = "منظومة الخضرانية";
+        const groups = {};
+        allChannels.forEach(ch => {
+          const cat = ch.category || "عام";
+          groups[cat] = (groups[cat] || 0) + 1;
         });
 
-        container.appendChild(grid);
+        Object.keys(groups).forEach(cat => {
+          const btn = document.createElement("button");
+          btn.className = "card";
+          btn.innerHTML =
+            '<div class="badge group-badge">' + escapeHtml(cat) + '</div>' +
+            '<div class="card-name">' + escapeHtml(cat) + '</div>' +
+            '<div class="card-sub">' + groups[cat] + ' قناة</div>';
+          btn.onclick = () => {
+            selectedCategory = cat;
+            renderView();
+          };
+          container.appendChild(btn);
+        });
+      } else {
+        titleEl.textContent = selectedCategory;
+        const list = allChannels.filter(ch => (ch.category || "عام") === selectedCategory);
+        renderChannelCards(list, container);
+      }
+    }
+
+    function renderChannelCards(channels, container) {
+      if (!channels.length) {
+        container.innerHTML = '<div class="msg" style="grid-column:1/-1;">لا توجد قنوات مطابقة.</div>';
+        return;
+      }
+      channels.forEach(ch => {
+        const btn = document.createElement("button");
+        btn.className = "card" + (ch.name === currentChannelName ? " active-ch" : "");
+        const typeLabel = (ch.type || "auto").toUpperCase();
+        btn.innerHTML =
+          '<div class="badge">' + escapeHtml(ch.name) + '</div>' +
+          '<div class="card-name">' + escapeHtml(ch.name) + '</div>' +
+          '<div class="card-sub">' + escapeHtml(typeLabel) + '</div>';
+        btn.onclick = () => playChannel(ch);
+        container.appendChild(btn);
       });
     }
 
@@ -304,6 +548,7 @@
       const msg = document.getElementById("playerMsg");
       currentChannelName = ch.name;
       stopPlayer();
+      renderView();
 
       const isHls = ch.type === "hls" || String(ch.url).toLowerCase().includes(".m3u8");
       if (isHls) {
