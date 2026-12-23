@@ -1,57 +1,339 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>تسجيل الدخول</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
-body{background:linear-gradient(135deg,#0a0a0a 0%,#1a1a2e 100%);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-.login-box{background:rgba(255,255,255,0.05);backdrop-filter:blur(10px);border:1px solid rgba(0,170,255,0.3);border-radius:20px;padding:40px 30px;width:100%;max-width:400px;box-shadow:0 0 30px rgba(0,170,255,0.2)}
-h2{color:#00aaff;text-align:center;margin-bottom:30px;font-size:28px}
-input{width:100%;padding:15px;margin-bottom:20px;background:rgba(0,0,0,0.4);border:1px solid #333;border-radius:10px;color:#fff;font-size:16px;outline:none}
-input:focus{border-color:#00aaff;box-shadow:0 0 10px rgba(0,170,255,0.5)}
-button{width:100%;padding:15px;background:linear-gradient(135deg,#00aaff 0%,#0066cc 100%);border:none;border-radius:10px;color:#fff;font-size:18px;font-weight:bold;cursor:pointer;transition:0.3s}
-button:hover{transform:translateY(-2px);box-shadow:0 5px 20px rgba(0,170,255,0.5)}
-button:disabled{opacity:0.5;cursor:not-allowed}
-#error{color:#ff4444;text-align:center;margin-top:15px;font-size:14px;min-height:20px}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منظومة الخضرانية لخدمات الإنترنت</title>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: #0b1120;
+      color: #f8fafc;
+      margin: 0;
+      padding: 16px;
+    }
+    .box {
+      max-width: 860px;
+      margin: 0 auto;
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+    h2, h3 { margin-top: 0; }
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    input {
+      flex: 1;
+      min-width: 200px;
+      padding: 11px 14px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #fff;
+      font-size: 15px;
+    }
+    button {
+      padding: 11px 16px;
+      border-radius: 8px;
+      border: 0;
+      background: #2563eb;
+      color: #fff;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    button:hover { background: #1d4ed8; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    video {
+      width: 100%;
+      max-height: 440px;
+      background: #000;
+      border-radius: 12px;
+      margin-top: 14px;
+    }
+    .msg {
+      margin-top: 10px;
+      color: #fbbf24;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .section-title {
+      margin: 18px 0 8px;
+      font-size: 15px;
+      color: #93c5fd;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 4px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+    }
+    .ch {
+      background: #334155;
+      padding: 13px;
+      border-radius: 10px;
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .ch.active-ch {
+      outline: 2px solid #38bdf8;
+      background: #1d4ed8;
+    }
+    .ch small { color: #cbd5e1; }
+    .hidden { display: none; }
+  </style>
 </head>
 <body>
-<div class="login-box">
-<h2>تسجيل الدخول</h2>
-<input type="email" id="email" placeholder="الايميل" value="admin@ramij.com">
-<input type="password" id="password" placeholder="كلمة المرور" value="123456">
-<button id="loginBtn" onclick="login()">دخول</button>
-<div id="error"></div>
-</div>
+  <div class="box" id="authBox">
+    <h2>أهلاً وسهلاً بك في منظومة الخضرانية لخدمات الإنترنت</h2>
+    <p>يمكنكم مشاهدة المباريات والقنوات المتاحة بدون تقطيع. أدخل كود التفعيل للمتابعة:</p>
+    <div class="row">
+      <input id="codeInput" type="password" placeholder="أدخل كود التفعيل" autocomplete="off" />
+      <button onclick="unlock()">دخول</button>
+    </div>
+    <div class="msg" id="authMsg"></div>
+  </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const SUPABASE_URL = 'https://jrgfhtwhdlmrzpbfstok.supabase.co'
-const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpyZ2ZodHdobGRtcnpwYmZzdG9rIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MDAwMDAwMDAsImV4cCI6MjAxNTU3NjAwMH0.xxxxxxx'
+  <div class="box hidden" id="appBox">
+    <div class="topbar">
+      <div>
+        <h3 style="margin:0;">منظومة الخضرانية لخدمات الإنترنت</h3>
+        <small style="color:#94a3b8;">اختر القناة لتشغيلها مباشرة</small>
+      </div>
+      <div class="row" style="margin:0;">
+        <button onclick="loadChannels()">تحديث القنوات</button>
+        <button style="background:#475569;" onclick="lockApp()">خروج</button>
+      </div>
+    </div>
 
-const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+    <video id="player" controls playsinline></video>
+    <div class="msg" id="playerMsg">اختر قناة للبدء.</div>
+    <div id="channelsContainer"></div>
+  </div>
 
-async function login(){
-const btn = document.getElementById('loginBtn')
-const error = document.getElementById('error')
-const email = document.getElementById('email').value
-const password = document.getElementById('password').value
+  <script>
+    const ACTIVATION_CODE = "2043";
+    const CHANNELS_API_URL = ""; // ضع رابط CSV المنشور من Google Sheets هنا عند الجاهزية
+    const STORAGE_KEY = "khadraniya_channels_cache_v1";
 
-error.textContent = ''
-btn.disabled = true
-btn.textContent = 'جاري الدخول...'
+    const DEFAULT_CHANNELS = [
+      {
+        name: "بث اختبار HLS",
+        category: "الرياضة المفتوحة",
+        type: "hls",
+        url: "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+        active: true
+      },
+      {
+        name: "فيديو اختبار MP4",
+        category: "الرئيسية",
+        type: "mp4",
+        url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+        active: true
+      }
+    ];
 
-try{
-const { data, error: err } = await supabase.auth.signInWithPassword({email,password})
-if(err) throw err
-window.location.href = 'dashboard.html'
-}catch(e){
-error.textContent = e.message
-btn.disabled = false
-btn.textContent = 'دخول'
-}
-</script>
+    let hlsInstance = null;
+    let currentChannelName = "";
+
+    function unlock() {
+      const val = document.getElementById("codeInput").value.trim();
+      if (val === ACTIVATION_CODE) {
+        document.getElementById("authBox").classList.add("hidden");
+        document.getElementById("appBox").classList.remove("hidden");
+        const cached = getCachedChannels();
+        renderChannels(cached.length ? cached : DEFAULT_CHANNELS);
+        if (CHANNELS_API_URL) {
+          loadChannels();
+        }
+      } else {
+        document.getElementById("authMsg").textContent = "كود التفعيل غير صحيح.";
+      }
+    }
+
+    function lockApp() {
+      stopPlayer();
+      document.getElementById("codeInput").value = "";
+      document.getElementById("authMsg").textContent = "";
+      document.getElementById("appBox").classList.add("hidden");
+      document.getElementById("authBox").classList.remove("hidden");
+    }
+
+    function stopPlayer() {
+      const video = document.getElementById("player");
+      if (hlsInstance) {
+        hlsInstance.destroy();
+        hlsInstance = null;
+      }
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+    }
+
+    function getCachedChannels() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function setCachedChannels(channels) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(channels));
+      } catch (e) {}
+    }
+
+    function parseCsvLine(line) {
+      const result = [];
+      let current = "";
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          inQuotes = !inQuotes;
+        } else if (ch === "," && !inQuotes) {
+          result.push(current.trim());
+          current = "";
+        } else {
+          current += ch;
+        }
+      }
+      result.push(current.trim());
+      return result;
+    }
+
+    function parseCsv(text) {
+      const lines = text.trim().split(/\r?\n/).filter(Boolean);
+      if (lines.length < 2) return [];
+      const headers = parseCsvLine(lines[0]).map(h => h.toLowerCase());
+      return lines.slice(1).map(line => {
+        const cols = parseCsvLine(line);
+        const obj = {};
+        headers.forEach((h, i) => { obj[h] = cols[i] || ""; });
+        obj.active = String(obj.active).toLowerCase() !== "false";
+        return obj;
+      }).filter(c => c.active && c.url && c.name);
+    }
+
+    async function loadChannels() {
+      const msg = document.getElementById("playerMsg");
+      if (!CHANNELS_API_URL) {
+        const cached = getCachedChannels();
+        renderChannels(cached.length ? cached : DEFAULT_CHANNELS);
+        msg.textContent = "تم تحميل القنوات الافتراضية (لم يتم ربط رابط CSV بعد).";
+        return;
+      }
+      msg.textContent = "جاري تحديث القنوات...";
+      try {
+        const sep = CHANNELS_API_URL.includes("?") ? "&" : "?";
+        const res = await fetch(CHANNELS_API_URL + sep + "_t=" + Date.now());
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const csv = await res.text();
+        const list = parseCsv(csv);
+        if (!list.length) throw new Error("EMPTY");
+        setCachedChannels(list);
+        renderChannels(list);
+        msg.textContent = "تم تحديث القنوات بنجاح (" + list.length + " قناة).";
+      } catch (e) {
+        const cached = getCachedChannels();
+        renderChannels(cached.length ? cached : DEFAULT_CHANNELS);
+        msg.textContent = "تعذر التحديث من الرابط الخارجي؛ تم عرض النسخة المحفوظة.";
+      }
+    }
+
+    function renderChannels(channels) {
+      const container = document.getElementById("channelsContainer");
+      container.innerHTML = "";
+
+      const groups = {};
+      channels.forEach(ch => {
+        const cat = ch.category || "عام";
+        if (!groups[cat]) groups[cat] = [];
+        groups[cat].push(ch);
+      });
+
+      Object.keys(groups).forEach(cat => {
+        const title = document.createElement("div");
+        title.className = "section-title";
+        title.textContent = cat;
+        container.appendChild(title);
+
+        const grid = document.createElement("div");
+        grid.className = "grid";
+
+        groups[cat].forEach(ch => {
+          const btn = document.createElement("button");
+          btn.className = "ch" + (ch.name === currentChannelName ? " active-ch" : "");
+          btn.innerHTML = "<strong>" + escapeHtml(ch.name) + "</strong><small>" + escapeHtml((ch.type || "auto").toUpperCase()) + "</small>";
+          btn.onclick = () => playChannel(ch);
+          grid.appendChild(btn);
+        });
+
+        container.appendChild(grid);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function playChannel(ch) {
+      const video = document.getElementById("player");
+      const msg = document.getElementById("playerMsg");
+      currentChannelName = ch.name;
+      stopPlayer();
+
+      const isHls = ch.type === "hls" || String(ch.url).toLowerCase().includes(".m3u8");
+      if (isHls) {
+        if (window.Hls && Hls.isSupported()) {
+          hlsInstance = new Hls({ enableWorker: true });
+          hlsInstance.loadSource(ch.url);
+          hlsInstance.attachMedia(video);
+          hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
+            video.play().catch(() => {});
+            msg.textContent = "يعمل الآن: " + ch.name;
+          });
+          hlsInstance.on(Hls.Events.ERROR, (_, data) => {
+            if (data && data.fatal) {
+              msg.textContent = "تعذر تشغيل البث (تحقق من الرابط أو HTTPS أو CORS).";
+            }
+          });
+        } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+          video.src = ch.url;
+          video.play().catch(() => {});
+          msg.textContent = "يعمل الآن: " + ch.name;
+        } else {
+          msg.textContent = "المتصفح لا يدعم تشغيل HLS.";
+        }
+      } else {
+        video.src = ch.url;
+        video.play()
+          .then(() => { msg.textContent = "يعمل الآن: " + ch.name; })
+          .catch(() => { msg.textContent = "تعذر تشغيل الفيديو، تحقق من الرابط."; });
+      }
+    }
+  </script>
 </body>
 </html>
